@@ -1,0 +1,10 @@
+resource "aws_subnet" "main" {
+  vpc_id     = aws_vpc.main.id
+  cidr_block = "10.0.1.0/24"
+
+  tags = {
+    Name = "Main" #guess i can ignore the tags but still doubtful if its actually required so will clarify it.
+  }
+}
+
+#also if i need 2 subnets i guess i have to stack the code blocks one upon another and just change the cidr block.

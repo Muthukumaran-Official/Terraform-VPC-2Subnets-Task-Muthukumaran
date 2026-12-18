@@ -1,0 +1,29 @@
+
+terraform {
+  required_version = "<version>" #i guess i should check for terraform version and then give it here
+  required_providers {
+    <PROVIDER> { #compared the code block for aws provider and here its similar so i guess i could edit it based on aws-code-block
+      version = "<version-constraint>"
+      source = "<provider-address>"
+    }
+  }
+  provider_meta "<LABEL>" { 
+    # Shown for completeness but only used for specific cases     
+  }
+  backend "<TYPE>" {        
+    # `backend` is mutually exclusive with `cloud` 
+    "<ARGUMENTS>"
+  }
+  cloud {                   
+    # `cloud` is mutually exclusive with `backend` 
+    organization = "<organization-name>"
+    workspaces {
+      tags = [ "<tag>" ]         #guess i should give a tag
+      name = "<workspace-name>"  #guess i should give a workspace name
+      project = "<project-name>" #guess i should give a project name ..........but im not sure for this tasks it is required; will clarify
+    }
+    hostname = "app.terraform.io"
+    token = "<TOKEN>"
+  }
+  experiments = [ "<feature-name>" ]
+}

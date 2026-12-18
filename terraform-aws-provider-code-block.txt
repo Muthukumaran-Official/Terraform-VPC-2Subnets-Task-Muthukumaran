@@ -1,0 +1,18 @@
+terraform {
+  required_providers {
+    aws = {
+      source  = "hashicorp/aws"
+      version = "~> 6.0"
+    }
+  }
+}
+
+# Configure the AWS Provider
+provider "aws" {
+  region = "us-east-1" #should configure my region which is ap-southeast-2b in all my instances.
+}
+
+# Create a VPC #guess i dont need a extra code block for vpc creation as its included directly in the aws-provider-code-block.
+resource "aws_vpc" "example" {
+  cidr_block = "10.0.0.0/16"
+}
